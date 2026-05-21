@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { authService } from '../api/authService';
 import { toast, Toaster } from 'react-hot-toast';
 import './Auth.css';
 
@@ -11,10 +10,10 @@ const Login = () => {
     const [credentials, setCredentials] = useState({
         email: '',
         password: '',
-        selectedRole: 'ROLE_STUDENT'
+        selectedRole: 'user' // Default to user role as requested
     });
 
-    // Agar pehle se token hai toh seedha dashboard bhejo
+    // Check if session tokens already exist
     useEffect(() => {
         const token = localStorage.getItem('token');
         if (token) {
@@ -27,53 +26,60 @@ const Login = () => {
         setCredentials({ ...credentials, [e.target.name]: e.target.value });
     };
 
-    // Redirection Helper function
+    // Redirection routing map based on your chart layout rules
     const redirectUser = (role) => {
-        if (role === 'ROLE_ADMIN') {
-            navigate('/admin');
-        } else if (role === 'ROLE_TEACHER') {
-            navigate('/teacher');
-        } else if (role === 'ROLE_STUDENT') {
-            // Yahan student login ke baad marketplace/dashboard par jayega
-            navigate('/courses');
+        if (role === 'admin') {
+            navigate('/admin'); // Admin Home Page
+        } else if (role === 'user') {
+            navigate('/user');  // User Home Page
         } else {
-            // Default safe fallback
-            navigate('/courses');
+            navigate('/user');
         }
     };
 
-    const handleLogin = async (e) => {
+    const handleLogin = (e) => {
         e.preventDefault();
         setLoading(true);
 
-        try {
-            const response = await authService.login({
-                email: credentials.email,
-                password: credentials.password
-            });
+        setTimeout(() => {
+            const { email, password, selectedRole } = credentials;
 
-            // Backend se token aur (optional) role agar aa raha ho
-            const token = response.data; // Maan lete hain backend sirf token bhej raha hai
-            const role = credentials.selectedRole;
+            // 1. HARDCODED ADMIN VALIDATION RULE
+            if (selectedRole === 'admin') {
+                if (email === 'admin@axcion' && password === 'admin') {
+                    localStorage.setItem('token', 'mock-admin-jwt-token-axcion-12345');
+                    localStorage.setItem('role', 'admin');
+                    localStorage.setItem('user_name', 'System Admin');
+                    
+                    toast.success("Welcome back, Chief Admin! 📚");
+                    setTimeout(() => redirectUser('admin'), 1000);
+                    setLoading(false);
+                    return;
+                } else {
+                    toast.error("Invalid Admin Credentials! Use admin@axcion / admin");
+                    setLoading(false);
+                    return;
+                }
+            }
 
-            // Storage setup
-            localStorage.setItem('token', token);
-            localStorage.setItem('role', role);
+            // 2. DYNAMIC REGULAR USER VALIDATION RULE
+            if (selectedRole === 'user') {
+                const registeredUsers = JSON.parse(localStorage.getItem('lms_users') || '[]');
+                const foundUser = registeredUsers.find(u => u.email === email && u.password === password);
 
-            toast.success(`Success! Welcome to Inspire Classes 🚀`);
-
-            setTimeout(() => {
-                redirectUser(role);
-            }, 1000);
-
-        } catch (err) {
-            console.error("Login Error:", err);
-            const errorMessage = err.response?.data?.message || "Invalid Email or Password!";
-            toast.error(errorMessage);
-            setCredentials(prev => ({ ...prev, password: '' }));
-        } finally {
+                if (foundUser) {
+                    localStorage.setItem('token', 'mock-user-jwt-token-axcion-67890');
+                    localStorage.setItem('role', 'user');
+                    localStorage.setItem('user_name', foundUser.name);
+                    
+                    toast.success(`Success! Welcome back ${foundUser.name} 🚀`);
+                    setTimeout(() => redirectUser('user'), 1000);
+                } else {
+                    toast.error("Invalid Email, Password or Role selection!");
+                }
+            }
             setLoading(false);
-        }
+        }, 600);
     };
 
     return (
@@ -81,7 +87,7 @@ const Login = () => {
             <Toaster position="top-center" reverseOrder={false} />
             <div className="auth-card">
                 <div className="auth-header">
-                    <h2 className="auth-title">Welcome Back! 👋</h2>
+                    <h2 className="auth-title">Library Management System 👋</h2>
                     <p className="auth-subtitle">Login to your account to continue</p>
                 </div>
 
@@ -89,7 +95,7 @@ const Login = () => {
                     <div className="input-group">
                         <label>Email Address</label>
                         <input
-                            type="email"
+                            type="text" // Kept text to allow admin@axcion easily without strict format blocks
                             name="email"
                             placeholder="Enter your email"
                             className="auth-input"
@@ -113,36 +119,25 @@ const Login = () => {
                     </div>
 
                     <div className="input-group">
-                        <label>Login As</label>
+                        <label>Login Role</label>
                         <select
                             name="selectedRole"
                             className="auth-input select-input"
                             value={credentials.selectedRole}
                             onChange={handleChange}
                         >
-                            <option value="ROLE_STUDENT">Student</option>
-                            <option value="ROLE_TEACHER">Teacher</option>
-                            <option value="ROLE_ADMIN">Admin</option>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
                         </select>
                     </div>
 
-                    <div className="auth-options">
-                        <Link to="/forgot-password" title="Recover Password">
-                            Forgot Password?
-                        </Link>
-                    </div>
-
                     <button type="submit" className="auth-button" disabled={loading}>
-                        {loading ? (
-                            <span className="loader-text">Logging in...</span>
-                        ) : (
-                            'Login Account'
-                        )}
+                        {loading ? 'Logging in...' : 'Login Account'}
                     </button>
                 </form>
 
                 <p className="auth-footer">
-                    New here? <Link to="/register" className="auth-link">Create an account</Link>
+                    New here? <span style={{cursor:'pointer', color:'#007bff'}} onClick={() => navigate('/register')} className="auth-link">Create an account</span>
                 </p>
             </div>
         </div>

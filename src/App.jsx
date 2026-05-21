@@ -3,19 +3,19 @@ import Navbar from './Navbar';
 import Home from './pages/Home';
 import Register from './pages/Register';
 import Login from './pages/Login';
-import ForgotPassword from './pages/ForgotPassword';
-import AdminDashboard from './components/admin/AdminDashboard';
-import TeacherDashboard from './components/teacher/TeacherDashboard';
-import CoursePlayer from './components/student/CoursePlayer';
-import CourseMarketplace from './components/student/CourseMarketplace';
-import StudentCourseDashboard from './components/student/StudentCourseDashboard';
 
+
+
+import Admin from './pages/Admin';
+import User from './pages/User';
+
+// Updated Protected Route with shorthand role configurations
 const ProtectedRoute = ({ children, allowedRole }) => {
     const token = localStorage.getItem('token');
     const role = localStorage.getItem('role');
 
     if (!token) return <Navigate to="/login" />;
-    if (allowedRole && role !== allowedRole) return <Navigate to="/" />;
+    if (allowedRole && role !== allowedRole) return <Navigate to="/login" />;
 
     return children;
 };
@@ -26,37 +26,27 @@ function App() {
             <Navbar />
             <div className="main-content">
                 <Routes>
+                    {/* Basic Authentication & Entry Gateways */}
                     <Route path="/" element={<Home />} />
                     <Route path="/register" element={<Register />} />
                     <Route path="/login" element={<Login />} />
-                    <Route path="/forgot-password" element={<ForgotPassword />} />
                     
-                    {/* Public Marketplace */}
-                    <Route path="/courses" element={<CourseMarketplace   />} />
-
-                    {/* Admin Only */}
-                    <Route path="/admin/*" element={
-                        <ProtectedRoute allowedRole="ROLE_ADMIN">
-                            <AdminDashboard />
+                    {/* 👑 Admin Infrastructure Route */}
+                    <Route path="/admin" element={
+                        <ProtectedRoute allowedRole="admin">
+                            <Admin />
                         </ProtectedRoute>
                     } />
 
-                    {/* Teacher Only */}
-                    <Route path="/teacher/*" element={
-                        <ProtectedRoute allowedRole="ROLE_TEACHER">
-                            <TeacherDashboard />
+                    {/* 👨‍🎓 User Self Service Route */}
+                    <Route path="/user" element={
+                        <ProtectedRoute allowedRole="user">
+                            <User />
                         </ProtectedRoute>
                     } />
 
-                    {/* Student Player Only */}
-                    <Route path="/course-player/:courseId" element={
-                        <ProtectedRoute allowedRole="ROLE_STUDENT">
-                            <CoursePlayer />
-                        </ProtectedRoute>
-                    } />
-                    <Route path="/student/course/:courseId" element={<StudentCourseDashboard />} />
-
-                    <Route path="*" element={<Navigate to="/" />} />
+                    {/* Safe Fallback Route Redirector */}
+                    <Route path="*" element={<Navigate to="/login" />} />
                 </Routes>
             </div>
         </>

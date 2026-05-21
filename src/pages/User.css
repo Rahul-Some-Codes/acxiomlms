@@ -1,0 +1,315 @@
+.user-dashboard-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    background-color: #f8fafc;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+}
+
+/* STUDENT SIDEBAR NAV LAYOUT UI */
+.user-sidebar {
+    width: 280px;
+    background-color: #0f172a;
+    color: #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.08);
+}
+
+.sidebar-brand {
+    padding: 0 20px 20px 20px;
+    border-bottom: 1px solid #1e293b;
+    text-align: center;
+}
+
+.sidebar-brand h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    color: #38bdf8;
+}
+
+.sidebar-brand p {
+    margin: 6px 0 0 0;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.sidebar-menu {
+    flex: 1;
+    padding: 20px 12px;
+}
+
+.menu-section {
+    margin-bottom: 25px;
+}
+
+.section-title {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #475569;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    padding: 12px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    color: #94a3b8;
+    transition: all 0.2s ease;
+    margin-bottom: 5px;
+}
+
+.sidebar-menu li:hover {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+.sidebar-menu li.active {
+    background-color: #0284c7;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar-logout-btn {
+    margin: 0 15px;
+    padding: 12px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT SPACE */
+.user-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.content-header {
+    background-color: #ffffff;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.content-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #1e293b;
+}
+
+.badge-user {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.workspace-card {
+    margin: 25px;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    min-height: 450px;
+}
+
+/* SEARCH GRID STYLES FROM SCREENSHOT */
+.user-search-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.user-input {
+    padding: 11px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline: none;
+    width: 100%;
+    transition: border 0.2s;
+}
+
+.user-input:focus {
+    border-color: #0284c7;
+}
+
+.search-box {
+    max-width: 450px;
+}
+
+.action-btn-search, .action-btn-submit {
+    padding: 11px 22px;
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.action-btn-submit:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+/* GRID RESULTS TABLE MATRIX */
+.user-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.user-data-table th, .user-data-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.user-data-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.instock { background-color: #dcfce7; color: #166534; }
+.status-badge.empty { background-color: #fee2e2; color: #991b1b; }
+
+.selection-toast-banner {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+/* TRANSACTION FORMS LAYOUTS */
+.form-wrapper-block {
+    max-width: 500px;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.selection-status-indicator {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+.selection-status-indicator span {
+    font-weight: bold;
+    color: #0284c7;
+}
+
+.vertical-lms-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group-box label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* RAZORPAY COMPONENT CARD */
+.fine-invoice-card {
+    max-width: 400px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.02);
+}
+
+.invoice-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 1px;
+}
+
+.invoice-price {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 15px 0;
+}
+
+.invoice-notified {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+.razorpay-trigger-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.razorpay-trigger-btn:hover:not(:disabled) {
+    background-color: #172554;
+}
+
+.razorpay-trigger-btn:disabled {
+    background-color: #cbd5e1;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}

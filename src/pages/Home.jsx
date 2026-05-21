@@ -6,7 +6,6 @@ import "bootstrap/dist/css/bootstrap.min.css";
 // Components Import (Check paths as per your folder structure)
 import HomeCarousel from '../HomeCarousel';
 import NextKnow from '../NextKnow';
-import Courses from '../Courses';
 import WhyChoose from '../WhyChoose';
 import Faculty from '../Faculty';
 import Excursion from '../Excursion';
@@ -17,7 +16,6 @@ function Home() {
     <>
       <HomeCarousel/>
       <NextKnow />
-      <Courses />
       <WhyChoose />
       <Faculty />
       <Excursion />

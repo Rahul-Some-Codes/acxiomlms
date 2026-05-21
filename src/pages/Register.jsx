@@ -1,128 +1,131 @@
 import React, { useState } from 'react';
-import { authService } from '../api/authService';
+import { useNavigate } from 'react-router-dom'; // 🚀 Added router navigation
 import { toast, Toaster } from 'react-hot-toast';
-import { useNavigate } from 'react-router-dom';
 import './Auth.css';
 
 const Register = () => {
-    const navigate = useNavigate();
-    const [step, setStep] = useState(1);
+    const navigate = useNavigate(); // 🔄 Navigation hook initialized
     const [loading, setLoading] = useState(false);
-    
     const [formData, setFormData] = useState({
         name: '',
         email: '',
-        password: '',
-        otp: ''
+        password: ''
     });
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSendOtp = async (e) => {
+    // Handle direct registration and database push
+    const handleRegister = (e) => {
         e.preventDefault();
         setLoading(true);
-        try {
-            await authService.sendOtp(formData.email);
-            toast.success("OTP sent! Please check your email.");
-            setStep(2);
-        } catch (err) {
-            // BACKEND ERROR HANDLING (e.g., Email already registered)
-            const errorData = err.response?.data;
-            const errorMessage = typeof errorData === 'object' ? errorData.message : errorData;
-            
-            toast.error(errorMessage || "Failed to send OTP.");
 
-            // Agar 400 error hai (Bad Request), toh email khali kar do
-            if (err.response?.status === 400) {
-                setFormData(prev => ({ ...prev, email: '' }));
+        setTimeout(() => {
+            // Check if user already exists in local storage database
+            const existingUsers = JSON.parse(localStorage.getItem('lms_users') || '[]');
+            const userExists = existingUsers.some(user => user.email === formData.email);
+
+            if (userExists) {
+                toast.error("This email address is already registered! ⚠️");
+                setLoading(false);
+                return;
             }
-        } finally {
-            setLoading(false);
-        }
-    };
 
-    const handleRegister = async (e) => {
-        e.preventDefault();
-        setLoading(true);
-        try {
-            const response = await authService.verifyOtpAndRegister(formData);
-            toast.success(response.data || "Registration Successful! 🎉");
-            setTimeout(() => navigate('/login'), 2000);
-        } catch (err) {
-            // OTP Verification Error Handling
-            const errorData = err.response?.data;
-            const errorMessage = typeof errorData === 'object' ? errorData.message : errorData;
+            // Append new user structure assigning default profile role as 'user'
+            const newUserObject = {
+                name: formData.name,
+                email: formData.email,
+                password: formData.password,
+                role: 'user' // Default role matching our authentication matrix
+            };
+
+            existingUsers.push(newUserObject);
+            localStorage.setItem('lms_users', JSON.stringify(existingUsers));
+
+            toast.success("Account created successfully! 🎉");
             
-            toast.error(errorMessage || "Invalid Details or OTP.");
+            // 🔄 Empty form states immediately
+            setFormData({
+                name: '',
+                email: '',
+                password: ''
+            });
 
-            // Agar OTP galat hai, toh sirf OTP wala box khali karo
-            setFormData(prev => ({ ...prev, otp: '' }));
-        } finally {
+            // Redirects to standard clean login terminal route after clear window toast
+            setTimeout(() => {
+                navigate('/login'); 
+            }, 800);
+            
             setLoading(false);
-        }
+        }, 600);
     };
 
     return (
         <div className="auth-container">
-            <Toaster position="top-right" reverseOrder={false} />
+            <Toaster position="top-center" reverseOrder={false} />
             <div className="auth-card">
-                <h2 className="auth-title">InspireClasses 🎓</h2>
+                <div className="auth-header">
+                    <h2 className="auth-title">Library Management System 📚</h2>
+                    <p className="auth-subtitle">Create your new system access portal key</p>
+                </div>
                 
-                <form className="auth-form" onSubmit={step === 1 ? handleSendOtp : handleRegister}>
-                    <input
-                        type="email"
-                        name="email"
-                        placeholder="Email Address"
-                        className="auth-input"
-                        value={formData.email}
-                        onChange={handleChange}
-                        disabled={step === 2}
-                        required
-                    />
+                <form className="auth-form" onSubmit={handleRegister}>
+                    <div className="input-group">
+                        <label>User Identity Display Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter full identity name"
+                            className="auth-input"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
-                    {step === 2 && (
-                        <div className="slide-in">
-                            <input
-                                type="text"
-                                name="name"
-                                placeholder="Full Name"
-                                className="auth-input"
-                                value={formData.name}
-                                onChange={handleChange}
-                                required
-                            />
-                            <input
-                                type="password"
-                                name="password"
-                                placeholder="Create Password"
-                                className="auth-input"
-                                value={formData.password}
-                                onChange={handleChange}
-                                required
-                            />
-                            <input
-                                type="text"
-                                name="otp"
-                                placeholder="6-Digit OTP"
-                                className="auth-input"
-                                style={{textAlign: 'center', letterSpacing: '5px', fontWeight: 'bold'}}
-                                value={formData.otp}
-                                onChange={handleChange}
-                                maxLength="6"
-                                required
-                            />
-                        </div>
-                    )}
+                    <div className="input-group">
+                        <label>System Email Address</label>
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="student@mail.com"
+                            className="auth-input"
+                            value={formData.email}
+                            onChange={formData.email ? formData.email.toLowerCase() : formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <div className="input-group">
+                        <label>Secure Key Password</label>
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="••••••••"
+                            className="auth-input"
+                            value={formData.password}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
 
                     <button type="submit" className="auth-button" disabled={loading}>
-                        {loading ? 'Please wait...' : (step === 1 ? 'Get Verification OTP' : 'Verify & Register')}
+                        {loading ? 'Creating Infrastructure Profile...' : 'Register Account'}
                     </button>
                 </form>
 
+                {/* 🔗 FIX: Ab yahan click karte hi navigate logic use hoga */}
                 <p className="auth-footer">
-                    Already have an account? <span className="auth-link" style={{cursor: 'pointer'}} onClick={() => navigate('/login')}>Login</span>
+                    Already have an account?{' '}
+                    <span 
+                        className="auth-link" 
+                        style={{ cursor: 'pointer', color: '#0284c7', fontWeight: '600' }} 
+                        onClick={() => navigate('/login')}
+                    >
+                        Login Here
+                    </span>
                 </p>
             </div>
         </div>

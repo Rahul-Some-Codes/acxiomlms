@@ -1,11 +1,12 @@
 import React from "react";
 import "./whychoose.css";
-import { FaGraduationCap, FaUserTie, FaChartLine, FaClock } from "react-icons/fa";
+import { FaDatabase, FaShieldAlt, FaCogs, FaClock } from "react-icons/fa"; 
 
 const WhyChoose = () => {
   return (
     <section className="why-section">
-      <h1 className="why-title">WHY CHOOSE THE INSPIRE CLASSES</h1>
+      {/* 👑 Branded Title for axcion_LMS */}
+      <h1 className="why-title">WHY CHOOSE AXCION LMS</h1>
 
       {/* underline */}
       <div className="why-underline"></div>
@@ -15,18 +16,19 @@ const WhyChoose = () => {
         {/* LEFT COLUMN */}
         <div className="why-column">
           <div className="why-point">
-            <FaUserTie className="why-icon" />
+            <FaCogs className="why-icon" />
             <div>
-              <h3>Expert Faculty</h3>
-              <p>Learn from highly qualified teachers with years of experience in board exams & competitions.</p>
+              <h3>Automated Indexing</h3>
+              <p>Generate precise asset serial keys like SC(B/M)000001 instantly based on custom category matrix rules.</p>
             </div>
           </div>
 
+          
           <div className="why-point">
-            <FaChartLine className="why-icon" />
+            <FaDatabase className="why-icon" />
             <div>
-              <h3>Proven Results</h3>
-              <p>Consistently delivering top scores in 10th & 12th Boards with 95% student satisfaction.</p>
+              <h3>IndexedDB Storage Core</h3>
+              <p>High-capacity client-side database engine powered by localForage, allowing massive asset logs and zero-lag query execution.</p>
             </div>
           </div>
         </div>
@@ -34,18 +36,18 @@ const WhyChoose = () => {
         {/* RIGHT COLUMN */}
         <div className="why-column">
           <div className="why-point">
-            <FaGraduationCap className="why-icon" />
+            <FaShieldAlt className="why-icon" />
             <div>
-              <h3>Interactive Learning</h3>
-              <p>Smart classrooms and modern teaching methods to make complex concepts easy to understand.</p>
+              <h3>Role-Based Gateways</h3>
+              <p>Secured session checkpoints distinguishing full Administrative control and Student portal environments.</p>
             </div>
           </div>
 
           <div className="why-point">
             <FaClock className="why-icon" />
             <div>
-              <h3>24/7 Doubt Support</h3>
-              <p>Dedicated doubt-clearing sessions and online support to ensure no student is left behind.</p>
+              <h3>Real-Time Fine Tracker</h3>
+              <p>Seamlessly monitor overdue asset returns, active transaction triggers, and calculated system penalty updates.</p>
             </div>
           </div>
         </div>

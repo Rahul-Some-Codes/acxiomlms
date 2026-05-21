@@ -23,23 +23,23 @@ function HomeCarousel() {
         fade
       >
         <Carousel.Item>
-          <img className="d-block w-100 ms-carousel-img" src="/image/banner_01.png" />
+          <img className="d-block w-100 ms-carousel-img" src="/image/banner_001.png" />
         </Carousel.Item>
 
         <Carousel.Item>
-          <img className="d-block w-100 ms-carousel-img" src="/image/banner_02.png" />
+          <img className="d-block w-100 ms-carousel-img" src="/image/banner_002.png" />
         </Carousel.Item>
 
         <Carousel.Item>
-          <img className="d-block w-100 ms-carousel-img" src="/image/banner_03.png" />
+          <img className="d-block w-100 ms-carousel-img" src="/image/banner_003.png" />
         </Carousel.Item>
 
         <Carousel.Item>
-          <img className="d-block w-100 ms-carousel-img" src="/image/banner_04.png" />
+          <img className="d-block w-100 ms-carousel-img" src="/image/banner_004.png" />
         </Carousel.Item>
 
         <Carousel.Item>
-          <img className="d-block w-100 ms-carousel-img" src="/image/banner_05.png" />
+          <img className="d-block w-100 ms-carousel-img" src="/image/banner_005.png" />
         </Carousel.Item>
       </Carousel>
 

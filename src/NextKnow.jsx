@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import "./NextKnow.css";
 
 function NextKnow() {
-  const text = "Next-gen learning for modern innovators";
+ 
+  const text = "Acxiom LMS: Next-gen library infrastructure for modern innovators";
 
   const [displayText, setDisplayText] = useState("");
   const [index, setIndex] = useState(0);
@@ -13,7 +14,7 @@ function NextKnow() {
       const timeout = setTimeout(() => {
         setDisplayText((prev) => prev + text[index]);
         setIndex(index + 1);
-      }, 100);
+      }, 70); 
 
       return () => clearTimeout(timeout);
     }
@@ -23,7 +24,7 @@ function NextKnow() {
       const resetTimeout = setTimeout(() => {
         setDisplayText("");
         setIndex(0);
-      }, 3000); // 15 seconds wait
+      }, 3000);
 
       return () => clearTimeout(resetTimeout);
     }
@@ -33,25 +34,30 @@ function NextKnow() {
     <section className="nextknow-section">
       <div className="nextknow-container">
 
+        {/* 💻 LEFT CONTENT SIDE */}
         <div className="nk-left">
           <h1 className="nk-title">{displayText}</h1>
 
+          {/* 🎯 Updated according to Axcion Library Management Specifications */}
           <p className="nk-desc">
-            Stay ahead with powerful tools, insightful knowledge, and a community
-            built for learners and creators.
+            Streamline asset discovery, tracking, and allocations. Experience a centralized 
+            knowledge core engineered with hardcoded administration validations and dynamic user 
+            self-service consoles.
           </p>
 
+          
           <div className="nk-trust-row">
-            <div className="trust-item"><span className="trust-icon">⭐</span> 1K+ Users</div>
-            <div className="trust-item"><span className="trust-icon">🔒</span> Secure Platform</div>
-            <div className="trust-item"><span className="trust-icon">⚡</span> Fast & Reliable</div>
+            <div className="trust-item"><span className="trust-icon">📚</span> Asset Registry</div>
+            <div className="trust-item"><span className="trust-icon">🔒</span> Role Guard Protected</div>
+            <div className="trust-item"><span className="trust-icon">⏳</span> Real-time Fine Ledger</div>
           </div>
         </div>
 
+        {/* 🎨 RIGHT ILLUSTRATION SIDE */}
         <div className="nk-right">
           <img
             src="/icon/school_icon.png"
-            alt="Illustration"
+            alt="Axcion LMS Infrastructure Illustration"
             className="nk-illustration"
           />
         </div>
